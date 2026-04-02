@@ -10,3 +10,5 @@ vim.b.minisplitjoin_config = {
   split = { hooks_post = { add_comma_parens } },
   join  = { hooks_post = { del_comma_parens, pad_parens } },
 }
+
+vim.treesitter.start()
