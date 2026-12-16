@@ -10,6 +10,13 @@ vim.keymap.set('n', "<S-Right>", "<cmd>tabnext<CR>", { desc = "Tab next" })
 vim.keymap.set('c', '<C-a>', "<Home>", { remap = true })
 vim.keymap.set('c', '<C-e>', '<End>', { remap = true })
 
+local function multicursor_clear()
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end
+
+vim.keymap.set('n', '<C-q>', multicursor_clear, { remap = true })
+
 local gs = require('gitsigns')
 gs.setup {
   on_attach = function(_)
