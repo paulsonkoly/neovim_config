@@ -1,6 +1,8 @@
 -- avoid loading mason just to get these in the path
 vim.env.PATH = vim.fn.stdpath('data') .. '/mason/bin/:' .. vim.env.PATH
 
+-- see https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.txt for examples
+
 vim.lsp.config.lua_ls = {
   cmd = { "lua-language-server" },
   filetypes = { "lua" },
@@ -32,7 +34,7 @@ vim.lsp.config.gopls = {
       usePlaceholders = true
     }
   },
-  on_attach = function () vim.opt_local.formatprg = "" end
+  on_attach = function() vim.opt_local.formatprg = "" end
 }
 vim.lsp.enable("gopls")
 
