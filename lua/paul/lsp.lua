@@ -34,7 +34,10 @@ vim.lsp.config.gopls = {
       usePlaceholders = true
     }
   },
-  on_attach = function() vim.opt_local.formatprg = "" end
+  on_attach = function()
+    vim.opt_local.formatprg = ""
+    vim.opt_local.formatexpr = "1"
+  end
 }
 vim.lsp.enable("gopls")
 
